@@ -280,7 +280,7 @@ def _read_resource(name):
 
         return (files(__package__) / name).read_bytes()
     except (ImportError, AttributeError, FileNotFoundError, TypeError):
-        # Python 3.8 or a non-standard layout: read next to this module.
+        # Non-standard layout: read next to this module.
         with open(os.path.join(_package_dir(), name), "rb") as handle:
             return handle.read()
 

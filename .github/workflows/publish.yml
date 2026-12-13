@@ -12,12 +12,11 @@ on:
 jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
-    # Pinned: ubuntu-latest is now 26.04, which has no Python 3.8 build, and
-    # pyproject.toml still promises 3.8 support.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.8", "3.12"]
+        # The oldest supported version (requires-python) and the newest stable.
+        python-version: ["3.10", "3.x"]
     steps:
       - name: Check out the code
         uses: actions/checkout@v7

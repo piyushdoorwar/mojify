@@ -114,12 +114,13 @@ mojify/
 - `tests/` is a pytest suite that avoids GTK entirely (covers `search()`,
   `recents`, `--list`, and the desktop installer). Run: `pip install -e
   ".[test]" && pytest`.
-- CI runs it on 3.8 + 3.12 as the `test` job; `build` needs `test`, so a
+- CI runs it on 3.10 (the minimum) + the newest stable 3.x as the `test` job; `build` needs `test`, so a
   failing test blocks publish.
 
 ## Conventions
 
-- Python **3.8+** compatible.
+- Python **3.10+** compatible (the Python of Ubuntu 22.04, the oldest
+  supported LTS; mojify uses the system PyGObject).
 - The GUI itself can't be exercised in a headless CI/sandbox (needs a
   Wayland/X display). Validate logic via tests, `--list`, and `search()`; note
   when a change is UI-only and unverified live.
